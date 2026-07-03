@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Asesoría Contable y Fiscal del Norte · Salta</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bordo:     #6B1A2A;
+    --bordo-dark:#4E1120;
+    --bordo-soft:#8B2A3C;
+    --gold:      #C8A96E;
+    --gold-light:#DCC08A;
+    --adobe:     #F7F3EC;
+    --adobe-mid: #EDE8E0;
+    --graphite:  #2C2C2A;
+    --muted:     #7A7872;
+    --white:     #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--adobe);
+    color: var(--graphite);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--bordo);
+    padding: 0 48px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(200,169,110,.25);
+  }
+
+  .nav-brand {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+
+  .nav-seal {
+    width: 36px; height: 36px; flex-shrink: 0;
+  }
+
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--adobe); letter-spacing: 0.02em;
+  }
+
+  .nav-name span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px; font-weight: 400;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-top: 1px;
+  }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(247,243,236,.7);
+    text-decoration: none;
+    transition: color .2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--bordo);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 120px 96px 80px;
+    position: relative; overflow: hidden;
+  }
+
+  /* Subtle pattern */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg, transparent, transparent 79px,
+        rgba(200,169,110,.06) 79px, rgba(200,169,110,.06) 80px
+      ),
+      repeating-linear-gradient(
+        90deg, transparent, transparent 79px,
+        rgba(200,169,110,.06) 79px, rgba(200,169,110,.06) 80px
+      );
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 5.5vw, 80px);
+    font-weight: 700;
+    color: var(--adobe);
+    line-height: 1.08;
+    max-width: 700px;
+    margin-bottom: 28px;
+    position: relative; z-index: 1;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 17px; font-weight: 300;
+    color: rgba(247,243,236,.7);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    position: relative; z-index: 1;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bordo-dark);
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 16px 32px;
+    border: none; border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--adobe);
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 15px 32px;
+    border: 1px solid rgba(247,243,236,.35);
+    border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    transition: border-color .2s, color .2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Hero seal decorative */
+  .hero-seal-deco {
+    position: absolute; right: 80px; bottom: 60px;
+    opacity: .07;
+    width: 340px; height: 340px;
+  }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    background: var(--bordo-dark);
+    padding: 32px 96px;
+    display: flex; gap: 0;
+  }
+
+  .stat {
+    flex: 1;
+    padding: 0 32px;
+    border-right: 1px solid rgba(200,169,110,.2);
+  }
+
+  .stat:first-child { padding-left: 0; }
+  .stat:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px; font-weight: 700;
+    color: var(--gold); line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(247,243,236,.55);
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section {
+    padding: 96px;
+  }
+
+  .section-eyebrow {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--bordo);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: block; width: 24px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--bordo-dark);
+    margin-bottom: 20px;
+  }
+
+  .section-body {
+    font-size: 16px; font-weight: 300;
+    color: var(--muted); line-height: 1.75;
+    max-width: 540px;
+  }
+
+  /* ── SERVICIOS ── */
+  .servicios { background: var(--adobe); }
+
+  .servicios-inner {
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .servicios-header {
+    max-width: 600px; margin-bottom: 60px;
+  }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .servicio-card {
+    background: var(--white);
+    padding: 40px 36px;
+    position: relative;
+    transition: transform .2s, box-shadow .2s;
+    cursor: default;
+  }
+
+  .servicio-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 36px; right: 36px;
+    height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s ease;
+  }
+
+  .servicio-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(107,26,42,.1); }
+  .servicio-card:hover::after { transform: scaleX(1); }
+
+  .servicio-icon {
+    width: 48px; height: 48px; margin-bottom: 24px;
+    color: var(--bordo);
+  }
+
+  .servicio-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--bordo-dark); margin-bottom: 12px;
+  }
+
+  .servicio-desc {
+    font-size: 14px; font-weight: 300;
+    color: var(--muted); line-height: 1.7;
+  }
+
+  /* ── NOSOTROS ── */
+  .nosotros {
+    background: var(--bordo);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .nosotros .section-eyebrow { color: var(--gold); }
+  .nosotros .section-eyebrow::before { background: var(--gold); }
+
+  .nosotros .section-title { color: var(--adobe); }
+
+  .nosotros .section-body { color: rgba(247,243,236,.65); max-width: 100%; }
+
+  .nosotros-values {
+    margin-top: 40px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+
+  .value-item {
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+
+  .value-marker {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: rgba(200,169,110,.15);
+    border: 1px solid rgba(200,169,110,.35);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .value-marker svg { color: var(--gold); }
+
+  .value-text strong {
+    display: block;
+    font-size: 14px; font-weight: 600;
+    color: var(--adobe); margin-bottom: 2px;
+  }
+
+  .value-text p {
+    font-size: 13px; font-weight: 300;
+    color: rgba(247,243,236,.6); line-height: 1.6;
+  }
+
+  .nosotros-seal-wrap {
+    display: flex; justify-content: center; align-items: center;
+  }
+
+  /* ── EQUIPO ── */
+  .equipo { background: var(--adobe-mid); }
+
+  .equipo-inner { max-width: 1200px; margin: 0 auto; }
+
+  .equipo-header { max-width: 600px; margin-bottom: 60px; }
+
+  .equipo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .miembro-card {
+    background: var(--white);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .miembro-avatar {
+    height: 220px;
+    background: var(--bordo);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+
+  .miembro-avatar-monogram {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 700;
+    color: rgba(200,169,110,.5);
+    letter-spacing: -2px;
+  }
+
+  .miembro-avatar-stripe {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: var(--gold);
+  }
+
+  .miembro-info { padding: 24px 24px 28px; }
+
+  .miembro-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--bordo-dark); margin-bottom: 4px;
+  }
+
+  .miembro-title {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+
+  .miembro-bio {
+    font-size: 13px; font-weight: 300;
+    color: var(--muted); line-height: 1.65;
+  }
+
+  /* ── CONTACTO ── */
+  .contacto {
+    background: var(--graphite);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+
+  .contacto .section-eyebrow { color: var(--gold); }
+  .contacto .section-eyebrow::before { background: var(--gold); }
+  .contacto .section-title { color: var(--adobe); }
+  .contacto .section-body { color: rgba(247,243,236,.55); max-width: 100%; }
+
+  .contact-items {
+    margin-top: 40px;
+    display: flex; flex-direction: column; gap: 24px;
+  }
+
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(200,169,110,.12);
+    border: 1px solid rgba(200,169,110,.25);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+  }
+
+  .contact-item-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2px;
+  }
+
+  .contact-item-value {
+    font-size: 15px; font-weight: 300;
+    color: var(--adobe);
+  }
+
+  .contacto-form {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(247,243,236,.5);
+  }
+
+  .form-input, .form-textarea {
+    background: rgba(247,243,236,.07);
+    border: 1px solid rgba(247,243,236,.12);
+    border-radius: 2px;
+    color: var(--adobe);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; font-weight: 300;
+    padding: 12px 14px;
+    transition: border-color .2s;
+    outline: none; width: 100%;
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: rgba(247,243,236,.25);
+  }
+
+  .form-textarea { resize: vertical; min-height: 100px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bordo-dark);
+    padding: 32px 96px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(200,169,110,.2);
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; color: var(--adobe);
+  }
+
+  .footer-legal {
+    font-size: 11px; color: rgba(247,243,236,.35);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-gold {
+    width: 40px; height: 1px;
+    background: var(--gold); opacity: .5;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 32px 64px; }
+    .hero-seal-deco { width: 200px; height: 200px; right: 20px; }
+    .stats-band { padding: 24px 32px; flex-wrap: wrap; gap: 16px; }
+    .stat { border-right: none; padding: 0 0 16px; border-bottom: 1px solid rgba(200,169,110,.15); }
+    .stat:last-child { border-bottom: none; }
+    section { padding: 64px 32px; }
+    .servicios-grid { grid-template-columns: 1fr; }
+    .nosotros { grid-template-columns: 1fr; gap: 40px; padding: 64px 32px; }
+    .nosotros-seal-wrap { display: none; }
+    .equipo-grid { grid-template-columns: 1fr; }
+    .contacto { grid-template-columns: 1fr; gap: 48px; padding: 64px 32px; }
+    footer { padding: 24px 32px; flex-direction: column; gap: 12px; text-align: center; }
+    .footer-gold { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <svg class="nav-seal" viewBox="0 0 72 72" fill="none">
+      <circle cx="36" cy="36" r="33" stroke="#C8A96E" stroke-width="0.8" stroke-dasharray="3 2.4"/>
+      <circle cx="36" cy="36" r="28" stroke="#C8A96E" stroke-width="1"/>
+      <circle cx="36" cy="36" r="23" fill="#C8A96E" fill-opacity="0.1"/>
+      <text x="36" y="42" text-anchor="middle" font-family="'Playfair Display',serif" font-size="20" font-weight="700" fill="#C8A96E" letter-spacing="-1">CA</text>
+      <circle cx="36" cy="8" r="1.5" fill="#C8A96E"/>
+      <circle cx="36" cy="64" r="1.5" fill="#C8A96E"/>
+    </svg>
+    <div class="nav-name">
+      Asesoría Contable y Fiscal del Norte
+      <span>Asesoría Contable y Fiscal · Salta</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <svg class="hero-seal-deco" viewBox="0 0 340 340" fill="none">
+    <circle cx="170" cy="170" r="155" stroke="#C8A96E" stroke-width="1" stroke-dasharray="6 5"/>
+    <circle cx="170" cy="170" r="130" stroke="#C8A96E" stroke-width="1.5"/>
+    <circle cx="170" cy="170" r="108" fill="#C8A96E" fill-opacity="1"/>
+    <text x="170" y="196" text-anchor="middle" font-family="'Playfair Display',serif" font-size="96" font-weight="700" fill="#6B1A2A" letter-spacing="-4" fill-opacity="1">CA</text>
+  </svg>
+
+  <p class="hero-eyebrow">Asesoría Contable y Fiscal del Norte</p>
+
+  <h1 class="hero-headline">
+    Su patrimonio<br/>
+    <em>merece certeza,</em><br/>
+    no conjeturas.
+  </h1>
+
+  <p class="hero-sub">
+    Más de 10 años acompañando a empresas y personas en Salta con
+    asesoramiento contable, impositivo y societario de excelencia.
+  </p>
+
+  <div class="hero-ctas">
+    <a href="#contacto" class="btn-primary">Solicitar consulta</a>
+    <a href="#servicios" class="btn-outline">Ver servicios</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat">
+    <div class="stat-number">+10</div>
+    <div class="stat-label">Años de trayectoria</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Cumplimiento fiscal</div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="servicios-inner">
+    <div class="servicios-header reveal">
+      <p class="section-eyebrow">Lo que hacemos</p>
+      <h2 class="section-title">Servicios contables integrales</h2>
+      <p class="section-body">Desde la liquidación mensual hasta la planificación fiscal de largo plazo, cubrimos cada necesidad de su negocio con rigor y claridad.</p>
+    </div>
+
+    <div class="servicios-grid">
+      <div class="servicio-card reveal">
+        <svg class="servicio-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="8" y="6" width="32" height="36" rx="2"/>
+          <line x1="16" y1="18" x2="32" y2="18"/>
+          <line x1="16" y1="24" x2="32" y2="24"/>
+          <line x1="16" y1="30" x2="24" y2="30"/>
+        </svg>
+        <h3 class="servicio-title">Contabilidad General</h3>
+        <p class="servicio-desc">Registración contable, estados financieros, balances y libros societarios. Todo al día, con informes mensuales claros para la toma de decisiones.</p>
+      </div>
+
+      <div class="servicio-card reveal">
+        <svg class="servicio-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M24 6L8 14v10c0 9 7 17 16 20 9-3 16-11 16-20V14L24 6z"/>
+          <polyline points="18,24 22,28 30,20"/>
+        </svg>
+        <h3 class="servicio-title">Asesoramiento Impositivo</h3>
+        <p class="servicio-desc">Liquidación de IVA, Ganancias, Ingresos Brutos y cargas sociales. Planificación fiscal para minimizar la carga tributaria de forma legal y eficiente.</p>
+      </div>
+
+      <div class="servicio-card reveal">
+        <svg class="servicio-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="24" cy="24" r="16"/>
+          <polyline points="24,16 24,24 30,28"/>
+          <line x1="6" y1="12" x2="12" y2="16"/>
+          <line x1="42" y1="12" x2="36" y2="16"/>
+        </svg>
+        <h3 class="servicio-title">Liquidación de Sueldos</h3>
+        <p class="servicio-desc">Gestión de nómina, AFIP, ANSES y SIPA. Altas y bajas de personal, obras sociales y convenios colectivos de trabajo.</p>
+      </div>
+
+      <div class="servicio-card reveal">
+        <svg class="servicio-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="6" y="10" width="36" height="28" rx="2"/>
+          <polyline points="14,24 20,18 26,24 34,16"/>
+        </svg>
+        <h3 class="servicio-title">Análisis Financiero</h3>
+        <p class="servicio-desc">Presupuestos, flujo de fondos, indicadores de gestión y análisis de rentabilidad para que su empresa tome decisiones con información real.</p>
+      </div>
+
+      <div class="servicio-card reveal">
+        <svg class="servicio-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <ellipse cx="24" cy="20" rx="14" ry="8"/>
+          <path d="M10 20c0 4.4 6.3 8 14 8s14-3.6 14-8"/>
+          <path d="M10 28c0 4.4 6.3 8 14 8s14-3.6 14-8"/>
+        </svg>
+        <h3 class="servicio-title">Constitución de Empresas</h3>
+        <p class="servicio-desc">Asesoramiento en la elección del tipo societario, estatutos, inscripciones en IGJ, AFIP y Rentas de Salta. Apertura rápida y segura.</p>
+      </div>
+
+      <div class="servicio-card reveal">
+        <svg class="servicio-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 36l8-12 8 6 8-16"/>
+          <rect x="6" y="6" width="10" height="10" rx="1"/>
+          <rect x="32" y="6" width="10" height="10" rx="1"/>
+          <rect x="32" y="32" width="10" height="10" rx="1"/>
+        </svg>
+        <h3 class="servicio-title">Auditoría Contable</h3>
+        <p class="servicio-desc">Auditorías internas y externas, revisiones de procedimientos y controles internos. Dictámenes independientes para terceros y entidades financieras.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="nosotros" id="nosotros">
+  <div class="nosotros-text">
+    <p class="section-eyebrow">Quiénes somos</p>
+    <h2 class="section-title">Raíces salteñas, estándares nacionales</h2>
+    <p class="section-body">
+      Asesoría Contable y Fiscal del Norte nació con una convicción: que los negocios del norte argentino merecen asesoramiento de primer nivel sin tener que recurrir a estudios de Buenos Aires.
+    </p>
+    <p class="section-body" style="margin-top:16px;">
+      Combinamos experiencia local con conocimiento de la normativa nacional, siempre disponibles para nuestros clientes.
+    </p>
+
+    <div class="nosotros-values">
+      <div class="value-item reveal">
+        <div class="value-marker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="value-text">
+          <strong>Confidencialidad absoluta</strong>
+          <p>La información de cada cliente es tratada con el mayor nivel de reserva y seguridad.</p>
+        </div>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-marker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="value-text">
+          <strong>Respuesta en 24 horas</strong>
+          <p>Nos comprometemos a responder toda consulta en menos de un día hábil.</p>
+        </div>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-marker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="value-text">
+          <strong>Actualización permanente</strong>
+          <p>Seguimiento diario de normativas AFIP, Rentas y BCRA para que usted no pierda beneficios ni incurra en penalidades.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nosotros-seal-wrap reveal">
+    <svg width="280" height="280" viewBox="0 0 280 280" fill="none">
+      <circle cx="140" cy="140" r="130" stroke="#C8A96E" stroke-width="1" stroke-dasharray="6 4" opacity=".5"/>
+      <circle cx="140" cy="140" r="112" stroke="#C8A96E" stroke-width="1.5" opacity=".7"/>
+      <circle cx="140" cy="140" r="94" fill="rgba(200,169,110,0.1)"/>
+      <text x="140" y="160" text-anchor="middle" font-family="'Playfair Display',serif" font-size="64" font-weight="700" fill="#C8A96E" fill-opacity=".6" letter-spacing="-3">DN</text>
+      <path id="tArc" d="M 50,140 A 90,90 0 0,1 230,140" fill="none"/>
+      <text font-size="8.5" font-family="'Inter',sans-serif" font-weight="500" letter-spacing="3.5" fill="#C8A96E" fill-opacity=".8">
+        <textPath href="#tArc" startOffset="5%">ASESORÍA CONTABLE Y FISCAL</textPath>
+      </text>
+      <path id="bArc" d="M 50,140 A 90,90 0 0,0 230,140" fill="none"/>
+      <text font-size="9" font-family="'Inter',sans-serif" letter-spacing="4" fill="#C8A96E" fill-opacity=".55">
+        <textPath href="#bArc" startOffset="15%">SALTA · ARGENTINA</textPath>
+      </text>
+      <circle cx="140" cy="25" r="4" fill="#C8A96E" fill-opacity=".5"/>
+      <circle cx="140" cy="255" r="4" fill="#C8A96E" fill-opacity=".5"/>
+      <circle cx="25" cy="140" r="4" fill="#C8A96E" fill-opacity=".5"/>
+      <circle cx="255" cy="140" r="4" fill="#C8A96E" fill-opacity=".5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="equipo" id="equipo">
+  <div class="equipo-inner">
+    <div class="equipo-header reveal">
+      <p class="section-eyebrow">Nuestro equipo</p>
+      <h2 class="section-title">Profesionales que lo respaldan</h2>
+      <p class="section-body">Contadores públicos nacionales matriculados en el CPCE Salta, con especialización en tributación, auditoría y pymes.</p>
+    </div>
+
+    <div class="equipo-grid">
+      <div class="miembro-card reveal">
+        <div class="miembro-avatar">
+          <span class="miembro-avatar-monogram">SA</span>
+          <div class="miembro-avatar-stripe"></div>
+        </div>
+        <div class="miembro-info">
+          <div class="miembro-name">Ases. Sebastián Armella</div>
+          <div class="miembro-title">Socio Fundador · Impositiva</div>
+          <p class="miembro-bio">Especialista en planificación fiscal y reestructuración societaria.</p>
+        </div>
+      </div>
+
+      <div class="miembro-card reveal">
+        <div class="miembro-avatar">
+          <span class="miembro-avatar-monogram">JQ</span>
+          <div class="miembro-avatar-stripe"></div>
+        </div>
+        <div class="miembro-info">
+          <div class="miembro-name">Dr. Jorge Quispe</div>
+          <div class="miembro-title">Socio · Auditoría y Finanzas</div>
+          <p class="miembro-bio">CPN y posgrado en UNSa. Experiencia en empresas de retail y del sector minero salteño.</p>
+        </div>
+      </div>
+
+      <div class="miembro-card reveal">
+        <div class="miembro-avatar">
+          <span class="miembro-avatar-monogram">JM</span>
+          <div class="miembro-avatar-stripe"></div>
+        </div>
+        <div class="miembro-info">
+          <div class="miembro-name">Lic. Julieta Murillo</div>
+          <div class="miembro-title">Líder · Liquidación de Sueldos</div>
+          <p class="miembro-bio">Especialista en derecho laboral y liquidaciones de convenios colectivos. Gestiona la nómina de más de 40 empleadores.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="contacto-info">
+    <p class="section-eyebrow">Hablemos</p>
+    <h2 class="section-title">Tomamos consultas sin cargo inicial</h2>
+    <p class="section-body">La primera reunión es gratuita. Cuéntenos su situación y le explicamos cómo podemos ayudarle, sin compromisos.</p>
+
+    <div class="contact-items">
+      <div class="contact-item reveal">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Dirección</div>
+          <div class="contact-item-value">Avda. Sarmiento 514 — Salta Capital</div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.22h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 9.1a16 16 0 006.72 6.72l1.06-1.16a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Teléfono</div>
+          <div class="contact-item-value">+54 387 443 3064</div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">asesoriacontabledelnorte@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Horario de atención</div>
+          <div class="contact-item-value">Lun–Vie · 8:30 a 17:30 hs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="contacto-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nombre</label>
+          <input class="form-input" type="text" placeholder="Su nombre"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Empresa</label>
+          <input class="form-input" type="text" placeholder="Razón social"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="correo@empresa.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Servicio de interés</label>
+        <input class="form-input" type="text" placeholder="Ej: Asesoramiento impositivo"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mensaje</label>
+        <textarea class="form-textarea" placeholder="Cuéntenos brevemente su situación o consulta..."></textarea>
+      </div>
+      <button class="btn-primary" style="align-self:flex-start; border-radius:2px;">Enviar consulta</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Asesoría Contable y Fiscal del Norte</div>
+  <div class="footer-gold"></div>
+  <div class="footer-legal">© 2026 · Asesoría Contable y Fiscal del Norte · CPCE Salta Mat. XXXX</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Nav opacity on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.backdropFilter = window.scrollY > 40 ? 'blur(8px)' : 'none';
+  });
+</script>
+</body>
+</html>
